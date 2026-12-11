@@ -1,0 +1,244 @@
+/* @file css/intro.css — dipisah dari index.html */
+/* ============================================
+   LOADING SCREEN — FUTURISTIK HUD
+   ============================================ */
+.intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  opacity: 1;
+  visibility: visible;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #667eea, #764ba2, #667eea, transparent);
+  box-shadow: 0 0 15px rgba(102,126,234,0.8), 0 0 30px rgba(102,126,234,0.4);
+  animation: scanMove 2.5s linear infinite;
+  opacity: 0.7;
+}
+
+.scan-line.top { top: 20%; }
+.scan-line.bottom { bottom: 20%; animation-direction: reverse; }
+
+@keyframes scanMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(102,126,234,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102,126,234,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.hud-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #667eea;
+  opacity: 0.6;
+  animation: cornerPulse 2s ease-in-out infinite;
+}
+
+.hud-corner.tl { top: 24px; left: 24px; border-right: none; border-bottom: none; }
+.hud-corner.tr { top: 24px; right: 24px; border-left: none; border-bottom: none; }
+.hud-corner.bl { bottom: 24px; left: 24px; border-right: none; border-top: none; }
+.hud-corner.br { bottom: 24px; right: 24px; border-left: none; border-top: none; }
+
+@keyframes cornerPulse {
+  0%, 100% { opacity: 0.4; box-shadow: 0 0 8px rgba(102,126,234,0.3); }
+  50% { opacity: 1; box-shadow: 0 0 16px rgba(102,126,234,0.8); }
+}
+
+.intro-content {
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  animation: zoomOutText 0.8s ease forwards;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 1rem;
+}
+
+@keyframes zoomOutText {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.social-icons-intro {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.social-icons-intro i {
+  font-size: 3rem;
+  color: #a0a0c0;
+  animation: floatIcon 1.5s ease-in-out infinite;
+  transition: color 0.3s ease;
+}
+
+.social-icons-intro i:nth-child(1) { animation-delay: 0s; }
+.social-icons-intro i:nth-child(2) { animation-delay: 0.2s; }
+.social-icons-intro i:nth-child(3) { animation-delay: 0.4s; }
+.social-icons-intro i:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0px); opacity: 0.6; }
+  50% { transform: translateY(-10px); opacity: 1; color: #667eea; }
+}
+
+.intro-text {
+  font-size: 2rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+}
+
+.progress-wrap {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(102,126,234,0.2);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px rgba(102,126,234,0.8), 0 0 20px rgba(102,126,234,0.4);
+  animation: progressShimmer 1.5s linear infinite;
+  position: relative;
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff, 0 0 20px #667eea;
+  border-radius: 10px;
+}
+
+@keyframes progressShimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: #667eea;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.progress-percent {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(102,126,234,0.8);
+  font-family: 'Courier New', monospace;
+  min-width: 55px;
+  text-align: right;
+}
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-dot {
+  width: 6px;
+  height: 6px;
+  background: #667eea;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #667eea;
+  animation: dotBlink 0.8s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+.main-content {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.main-content.visible {
+  opacity: 1;
+}

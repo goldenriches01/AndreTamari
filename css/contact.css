@@ -1,0 +1,78 @@
+/* @file css/contact.css — dipisah dari index.html */
+/* ============================================
+   CONTACT
+   ============================================ */
+.contact {
+  padding: 80px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: rgba(20,20,40,0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  display: block;
+  border: 1px solid rgba(102,126,234,0.12);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102,126,234,0.3), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.contact-card:hover::before {
+  left: 100%;
+}
+
+.contact-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(102,126,234,0.4);
+  border-color: rgba(102,126,234,0.5);
+}
+
+.contact-card i {
+  font-size: 2.5rem;
+  color: #667eea;
+  margin-bottom: 0.8rem;
+}
+
+.contact-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.contact-card p {
+  font-size: 0.8rem;
+  color: #a0a0c0;
+  word-break: break-word;
+}

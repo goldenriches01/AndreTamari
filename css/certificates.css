@@ -1,0 +1,83 @@
+/* @file css/certificates.css — dipisah dari index.html */
+/* ============================================
+   CERTIFICATES
+   ============================================ */
+.certificates {
+  padding: 80px 0;
+  background: rgba(255,255,255,0.01);
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.cert-card {
+  background: rgba(20,20,40,0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(102,126,234,0.12);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cert-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(102,126,234,0.3);
+  border-color: rgba(102,126,234,0.4);
+}
+
+.cert-placeholder {
+  aspect-ratio: 1.4;
+  background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cert-placeholder i {
+  font-size: 4rem;
+  color: #667eea;
+  margin-bottom: 1rem;
+}
+
+.cert-card h3 {
+  padding: 1rem 1rem 0.5rem;
+  font-size: 1.2rem;
+}
+
+.cert-card p {
+  padding: 0 1rem 1rem;
+  color: #a0a0c0;
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.cert-link {
+  display: inline-block;
+  padding: 0.5rem 1rem 1rem;
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: auto;
+}

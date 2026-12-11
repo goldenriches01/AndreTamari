@@ -1,0 +1,25 @@
+/* @file css/a11y.css — dipisah dari index.html */
+/* ============================================
+   PREFERS REDUCED MOTION — Aksesibilitas
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .bg-nebula::before,
+  .bg-nebula::after,
+  .bg-grid,
+  .scan-line,
+  .grid-bg,
+  .hud-corner,
+  .social-icons-intro i,
+  .progress-bar-fill,
+  .progress-dot {
+    animation: none !important;
+  }
+
+  #bgParticles {
+    display: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
