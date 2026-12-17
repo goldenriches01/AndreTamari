@@ -112,7 +112,7 @@ const progressInterval = setInterval(() => {
   let animationId = null;
 
   const isMobile = window.innerWidth <= 768;
-  const PARTICLE_COUNT = isMobile ? 15 : 30;
+  const PARTICLE_COUNT = isMobile ? 45 : 90;
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -135,10 +135,13 @@ const progressInterval = setInterval(() => {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        size: Math.random() * 1.8 + 0.6,        // ← NAIK 20% (dari 1.5 + 0.5)
-        opacity: Math.random() * 0.48 + 0.24    // ← NAIK 20% (dari 0.4 + 0.2)
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        size: Math.random() * 2.4 + 0.8,
+        baseOpacity: Math.random() * 0.45 + 0.35,
+        opacity: 0,
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: 0.01 + Math.random() * 0.02
       });
     }
   }
@@ -150,17 +153,27 @@ const progressInterval = setInterval(() => {
     particles.forEach(p => {
       p.x += p.vx;
       p.y += p.vy;
+      p.phase += p.pulseSpeed;
 
-      if (p.x < 0) p.x = canvas.width;
-      if (p.x > canvas.width) p.x = 0;
-      if (p.y < 0) p.y = canvas.height;
-      if (p.y > canvas.height) p.y = 0;
+      // goyangan kecil supaya gerak lebih hidup
+      p.vx += (Math.random() - 0.5) * 0.012;
+      p.vy += (Math.random() - 0.5) * 0.012;
+      p.vx = Math.max(-0.7, Math.min(0.7, p.vx));
+      p.vy = Math.max(-0.7, Math.min(0.7, p.vy));
+
+      if (p.x < -5) p.x = canvas.width + 5;
+      if (p.x > canvas.width + 5) p.x = -5;
+      if (p.y < -5) p.y = canvas.height + 5;
+      if (p.y > canvas.height + 5) p.y = -5;
+
+      const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
+      p.opacity = p.baseOpacity * twinkle;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(140, 160, 240, ${p.opacity})`;
-      ctx.shadowBlur = 7;                       // ← NAIK 20% (dari 6)
-      ctx.shadowColor = 'rgba(102, 126, 234, 0.6)';
+      ctx.fillStyle = `rgba(185, 210, 255, ${p.opacity})`;
+      ctx.shadowBlur = 16;
+      ctx.shadowColor = 'rgba(140, 175, 255, 0.95)';
       ctx.fill();
     });
 

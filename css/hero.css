@@ -114,13 +114,14 @@
    ABOUT CARD
    ============================================ */
 .about-card {
-  background: rgba(20,20,40,0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 24px;
-  padding: 1.5rem;
-  border: 1px solid rgba(102,126,234,0.15);
-  transition: all 0.4s ease;
+  background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  padding: 2rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   position: relative;
   overflow: hidden;
 }
@@ -139,8 +140,8 @@
 
 .about-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 30px rgba(102,126,234,0.4);
-  border-color: rgba(102,126,234,0.5);
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(102,126,234,0.10) 100%);
+  box-shadow: 0 16px 44px rgba(102,126,234,0.28), 0 0 0 1px rgba(102,126,234,0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .about-card:hover::before {
