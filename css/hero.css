@@ -24,12 +24,12 @@
 
 .hero-left {
   flex: 1;
-  min-width: 280px;
+  min-width: min(280px, 100%);
 }
 
 .hero-right {
   flex: 1.2;
-  min-width: 320px;
+  min-width: min(320px, 100%);
 }
 
 .hero-image {
